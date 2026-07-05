@@ -1,0 +1,177 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* ── Kill horizontal scroll everywhere ─────────────────────────── */
+  html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+    width: 100%;
+  }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background-color: #FFFDD0;
+    color: #00151e;
+    overflow-x: hidden;
+    width: 100%;
+    min-width: 0;
+    position: relative;
+  }
+  * {
+    box-sizing: border-box;
+    min-width: 0; /* prevents flex/grid children from overflowing */
+  }
+  img,
+  video,
+  svg,
+  canvas {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+}
+
+@layer components {
+  /* ── Glass variants ─────────────────────────────────────────────── */
+  .glass {
+    background: rgba(0, 21, 30, 0.15);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(0, 21, 30, 0.25);
+  }
+  .glass-cream {
+    background: rgba(255, 253, 208, 0.92);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 253, 208, 0.7);
+  }
+  .glass-dark {
+    background: rgba(0, 21, 30, 0.08);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(0, 21, 30, 0.15);
+  }
+
+  /* ── Buttons ────────────────────────────────────────────────────── */
+  .btn-primary {
+    @apply font-semibold px-6 py-3 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-0.5 active:translate-y-0;
+    background: #00151e;
+    color: #FFFDD0;
+  }
+  .btn-primary:hover { background: #000e14; }
+
+  .btn-secondary {
+    @apply font-semibold px-6 py-3 rounded-xl transition-all duration-300;
+    background: transparent;
+    border: 2px solid #00151e;
+    color: #00151e;
+  }
+  .btn-secondary:hover { background: #00151e; color: #FFFDD0; }
+
+  .btn-whatsapp {
+    @apply font-semibold px-6 py-3 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-0.5;
+    background: #25D366;
+    color: #fff;
+  }
+  .btn-whatsapp:hover { background: #1da851; }
+
+  /* ── Layout helpers ─────────────────────────────────────────────── */
+  .section-padding {
+    @apply px-4 py-14 sm:px-6 md:px-8 md:py-16 lg:px-16 lg:py-24;
+  }
+  /* Constrain every section's inner content */
+  .section-padding > * {
+    max-width: 100%;
+  }
+
+  /* ── Typography ─────────────────────────────────────────────────── */
+  .section-title {
+    @apply text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold leading-tight;
+    font-family: 'Big John', Georgia, serif;
+    color: #00151e;
+  }
+  .section-subtitle {
+    @apply text-base sm:text-lg mt-4 leading-relaxed max-w-2xl;
+    color: rgba(0, 21, 30, 0.6);
+  }
+
+  /* ── Card hover ─────────────────────────────────────────────────── */
+  .card-hover {
+    @apply transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl;
+  }
+
+  /* ── Form input ─────────────────────────────────────────────────── */
+  .input-field {
+    @apply w-full px-4 py-3 rounded-xl transition-all duration-200;
+    border: 1px solid rgba(0, 21, 30, 0.2);
+    background: #FFFDD0;
+    color: #00151e;
+  }
+  .input-field:focus {
+    outline: none;
+    border-color: #00151e;
+    box-shadow: 0 0 0 2px rgba(0, 21, 30, 0.15);
+  }
+
+  /* ── Gradient text ──────────────────────────────────────────────── */
+  .gradient-text {
+    background: linear-gradient(135deg, #00151e, #0d6e8a);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+/* ── Leaflet ────────────────────────────────────────────────────────── */
+.leaflet-container {
+  border-radius: 12px;
+  z-index: 0;
+  max-width: 100% !important;
+}
+
+/* ── Custom scrollbar (desktop only) ───────────────────────────────── */
+@media (min-width: 768px) {
+  ::-webkit-scrollbar       { width: 6px; }
+  ::-webkit-scrollbar-track { background: #FFFDD0; }
+  ::-webkit-scrollbar-thumb { background: #00151e; border-radius: 3px; }
+}
+
+/* ── Scroll-reveal animations ──────────────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-left {
+  opacity: 0;
+  transform: translateX(-30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal-left.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+.reveal-right {
+  opacity: 0;
+  transform: translateX(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal-right.visible {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal-left,
+  .reveal-right {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

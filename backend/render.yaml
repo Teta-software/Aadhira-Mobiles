@@ -1,0 +1,36 @@
+# render.yaml
+# Render Blueprint — push this repo to GitHub, then on Render choose
+# "New > Blueprint" and point it at this repo. It will auto-create the
+# web service with the right build/start commands.
+#
+# You still need to manually set the secret env vars (MONGODB_URI,
+# JWT_SECRET_KEY, ADMIN_BOOTSTRAP_PASSWORD) in the Render dashboard —
+# never put real secrets in this file since it's committed to git.
+
+services:
+  - type: web
+    name: aadhira-mobiles-api
+    runtime: python
+    plan: free
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "uvicorn app.main:app --host 0.0.0.0 --port $PORT"
+    healthCheckPath: /health
+    envVars:
+      - key: MONGODB_URI
+        sync: false        # set manually in Render dashboard (secret)
+      - key: MONGODB_DB_NAME
+        value: aadhira_mobiles
+      - key: JWT_SECRET_KEY
+        sync: false        # set manually in Render dashboard (secret)
+      - key: JWT_ALGORITHM
+        value: HS256
+      - key: ACCESS_TOKEN_EXPIRE_MINUTES
+        value: "720"
+      - key: ADMIN_BOOTSTRAP_USERNAME
+        value: admin
+      - key: ADMIN_BOOTSTRAP_PASSWORD
+        sync: false        # set manually, then change after first login
+      - key: ALLOWED_ORIGINS
+        value: "https://aadhiramobiles.com,https://www.aadhiramobiles.com"
+      - key: DEFAULT_SLOT_CAPACITY
+        value: "1"
