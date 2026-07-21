@@ -1,5 +1,13 @@
 import { Link } from "react-router-dom";
 
+import crackedImg from "../../assets/cracked.png";
+import batteryImg from "../../assets/battery.jpeg";
+import chargingImg from "../../assets/charging.jpeg";
+import cameraImg from "../../assets/camera.jpeg";
+import speakerImg from "../../assets/Speaker.jpeg";
+import waterImg from "../../assets/water.jpeg";
+import buttonImg from "../../assets/button.jpeg"; // note: filename has a space before .jpeg
+
 const services = [
   {
     title: "Screen Replacement",
@@ -7,8 +15,7 @@ const services = [
     price: "From ₹799",
     time: "1-2 Hours",
     popular: true,
-    image:
-      "https://images.unsplash.com/photo-1601784551446-20c9e07cdbdb?w=600&q=80",
+    image: crackedImg,
   },
   {
     title: "Battery Replacement",
@@ -16,8 +23,7 @@ const services = [
     price: "From ₹499",
     time: "30 Min",
     popular: false,
-    image:
-      "https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=600&q=80",
+    image: batteryImg,
   },
   {
     title: "Charging Port Repair",
@@ -25,8 +31,7 @@ const services = [
     price: "From ₹399",
     time: "45 Min",
     popular: false,
-    image:
-      "https://images.unsplash.com/photo-1556656793-08538906a9f8?w=600&q=80",
+    image: chargingImg,
   },
   {
     title: "Camera Repair",
@@ -34,8 +39,7 @@ const services = [
     price: "From ₹599",
     time: "1-2 Hours",
     popular: false,
-    image:
-      "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=600&q=80",
+    image: cameraImg,
   },
   {
     title: "Speaker / Mic Fix",
@@ -43,8 +47,7 @@ const services = [
     price: "From ₹299",
     time: "30 Min",
     popular: false,
-    image:
-      "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=600&q=80",
+    image: speakerImg,
   },
   {
     title: "Water Damage Repair",
@@ -52,8 +55,7 @@ const services = [
     price: "From ₹799",
     time: "2-4 Hours",
     popular: false,
-    image:
-      "https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=600&q=80",
+    image: waterImg,
   },
   {
     title: "Software Issues",
@@ -70,8 +72,7 @@ const services = [
     price: "From ₹249",
     time: "30 Min",
     popular: false,
-    image:
-      "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600&q=80",
+    image: buttonImg,
   },
 ];
 
