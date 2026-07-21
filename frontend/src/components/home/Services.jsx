@@ -111,16 +111,6 @@ export default function Services() {
                 boxShadow: service.popular ? "0 0 0 2px #00151e" : "none",
               }}
             >
-              {/* Most Popular Badge */}
-              {service.popular && (
-                <span
-                  className="absolute top-3 left-1/2 -translate-x-1/2 z-20 text-xs font-bold px-3 py-1 rounded-full whitespace-nowrap"
-                  style={{ background: "#fff", color: "#00151e" }}
-                >
-                  Most Popular
-                </span>
-              )}
-
               {/* Background Image */}
               <img
                 src={service.image}
